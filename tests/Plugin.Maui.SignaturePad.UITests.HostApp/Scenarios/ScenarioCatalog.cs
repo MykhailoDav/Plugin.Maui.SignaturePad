@@ -15,8 +15,9 @@ public static class ScenarioCatalog
     /// <inheritdoc cref="PadWidth"/>
     public const double PadHeight = 200;
 
+    // On Windows, CsWinRT needs a collection expression for an interface type to name its concrete type (CsWinRT1032).
     public static IReadOnlyList<Scenario> All { get; } =
-    [
+    (Scenario[])[
         new("Basic", () => new ScenarioPage("Basic", Pad())),
         new("InScrollView", InScrollView),
         new("Disabled", Disabled),
@@ -74,7 +75,7 @@ public static class ScenarioCatalog
         pad.IsEnabled = false;
         var state = new Label { AutomationId = "PadEnabled", Text = "False", FontSize = 11 };
         return new ScenarioPage("Disabled", pad, new VerticalStackLayout { Children = { pad, state } },
-        [
+        (ScenarioAction[])[
             new("ToggleEnabled", "Enable/Disable", () =>
             {
                 pad.IsEnabled = !pad.IsEnabled;
@@ -89,7 +90,7 @@ public static class ScenarioCatalog
     {
         var pad = Pad();
         return new ScenarioPage("Rendering", pad, actions:
-        [
+        (ScenarioAction[])[
             new("LoadPenPressure", "Pen", () => Load(pad, Fixtures.PenPressure())),
             new("LoadVelocity", "Velocity", () => Load(pad, Fixtures.Velocity())),
             new("LoadDotsAndLoops", "Dots", () => Load(pad, Fixtures.DotsAndLoops())),
@@ -142,7 +143,7 @@ public static class ScenarioCatalog
     {
         var pad = Pad();
         return new ScenarioPage("Benchmark", pad, actions:
-        [
+        (ScenarioAction[])[
             new("LoadHeavy", "Heavy", () =>
             {
                 pad.Signature = Fixtures.Heavy();
