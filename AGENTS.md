@@ -9,7 +9,7 @@ This guide is for contributors and AI coding agents. The README is for people wh
 | Path | What it is |
 | --- | --- |
 | `src/Plugin.Maui.SignaturePad` | The library. |
-| `tests/Plugin.Maui.SignaturePad.Tests` | Unit tests (xUnit v3, `net10.0`). They cover all of the shared code. |
+| `tests/Plugin.Maui.SignaturePad.Tests` | Unit tests (xUnit v3, `net11.0`). They cover all of the shared code. |
 | `tests/Plugin.Maui.SignaturePad.UITests.HostApp` | The app the UI tests drive. Every page is a scenario in a known state. |
 | `tests/Plugin.Maui.SignaturePad.UITests` | Appium UI tests (NUnit), screenshot baselines and Appium itself (`package.json`). |
 | `samples/Plugin.Maui.SignaturePad.Sample` | The sample app for people who want to see the control. |
@@ -36,12 +36,12 @@ dotnet pack src/Plugin.Maui.SignaturePad -c Release -o artifacts            # Nu
 The Windows target builds by default only on Windows. To compile it on macOS or Linux, run:
 
 ```bash
-SIGNATUREPAD_SINGLE_TARGET=net10.0-windows10.0.19041.0 dotnet build src/Plugin.Maui.SignaturePad -p:EnableWindowsTargeting=true
+SIGNATUREPAD_SINGLE_TARGET=net11.0-windows10.0.19041.0 dotnet build src/Plugin.Maui.SignaturePad -p:EnableWindowsTargeting=true
 ```
 
 ## Conventions
 
-- **Platform code by file suffix.** `*.android.cs`, `*.macios.cs` (iOS and Mac Catalyst), `*.windows.cs` and `*.net.cs` (the plain `net10.0` target) compile only for their target. Every other `.cs` file is shared.
+- **Platform code by file suffix.** `*.android.cs`, `*.macios.cs` (iOS and Mac Catalyst), `*.windows.cs` and `*.net.cs` (the plain `net10.0` and `net11.0` targets) compile only for their target. Every other `.cs` file is shared.
 - **Decisions belong in shared code.** Platform files are thin adapters that translate native events and call shared code. Logic such as pointer filtering, device mapping, timestamp conversion, dirty rectangles or export layout lives in shared, unit-tested helpers.
 - **Units.** Geometry is in device-independent units (DIP), relative to the pad's top-left corner. Time is in milliseconds since the first point of the signature.
 - **Public API.**
@@ -66,7 +66,7 @@ These are adapted from the dotnet/maui repository's own instructions (MIT).
 ## Tests
 
 - **Write the failing test first**, then the code.
-- **Unit tests** run on `net10.0` without a device. The coverage gate is 100% line and branch for the shared code.
+- **Unit tests** run on `net11.0` without a device. The coverage gate is 100% line and branch for the shared code.
 - **UI tests** check what only a device shows: native input, scrolling, navigation and rendering.
   - A gesture is never pixel-exact, so screenshot baselines exist only for scenarios that load fixed signature data.
   - Record baselines with `--update-baselines` and review the images before committing them.

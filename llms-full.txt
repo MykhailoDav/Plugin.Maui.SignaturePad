@@ -9,7 +9,7 @@ Human documentation: README.md. History: CHANGELOG.md.
 ## 1. Setup
 
 - Install: `dotnet add package Plugin.Maui.SignaturePad`. Until 1.0 the API can still change between minor versions.
-- Requires .NET 10 with .NET MAUI 10. Minimum OS: Android API 21, iOS 15, Mac Catalyst 15, Windows 10.0.17763.
+- Requires .NET 10 with .NET MAUI 10, or .NET 11 with .NET MAUI 11. Minimum OS: Android API 21 (API 24 on .NET 11), iOS 15, Mac Catalyst 15 (17 on .NET 11), Windows 10.0.17763.
 - Registration is REQUIRED. Without it, MAUI cannot create the control's handler:
   ```csharp
   builder.UseMauiApp<App>().UseSignaturePad();
@@ -119,7 +119,7 @@ Undo, Redo and Clear first finish a stroke that is being drawn, as if the pointe
 - Draws with exactly the same ink as the pad, without the placeholder and the signature line.
 - Runs on a background thread; returns a Stream positioned at 0 that the caller must dispose.
 - Throws InvalidOperationException if the signature is empty or the image would exceed 16,384 px per side or 64 megapixels in total.
-- Throws PlatformNotSupportedException on the plain `net10.0` target (for example in a unit test project): image export needs Android, iOS, Mac Catalyst or Windows.
+- Throws PlatformNotSupportedException on the plain `net10.0` and `net11.0` targets (for example in a unit test project): image export needs Android, iOS, Mac Catalyst or Windows.
 
 `SignatureImageExportOptions` (sealed class, settable properties; invalid values throw ArgumentOutOfRangeException):
 | Property | Type | Default | Notes |
@@ -161,7 +161,7 @@ Undo, Redo and Clear first finish a stroke that is being drawn, as if the pointe
 12. In a ScrollView: drawing on the pad does not scroll; swiping outside the pad scrolls. No extra setup is needed.
 13. Without `HeightRequest`, the pad is 200 tall in a layout that leaves the height open (VerticalStackLayout, ScrollView, an Auto row) and fills a bounded space, such as a star row. Set `HeightRequest` for another height.
 14. Pressure exists only for pens (Apple Pencil, Windows pen, Android stylus). Touch and mouse points have `Pressure == null`.
-15. Image export on plain `net10.0` throws PlatformNotSupportedException; in unit tests, test JSON/SVG/data instead.
+15. Image export on plain `net10.0` or `net11.0` throws PlatformNotSupportedException; in unit tests, test JSON/SVG/data instead.
 16. Dark theme: do NOT bind StrokeColor to white for dark mode. Strokes store their color, so a white StrokeColor makes white strokes that export as white ink and vanish on a light pad after a theme switch. Keep StrokeColor dark and set `DisplayStrokeColor="{AppThemeBinding Light={x:Null}, Dark=White}"` with a dark pad background.
 
 ## 8. Recipes
