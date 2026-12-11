@@ -20,7 +20,8 @@ public static class Fixtures
             points.Add(new SignaturePoint(x, y, i * 8, MathF.Round(pressure, 3)));
         }
 
-        return new SignatureData([new SignatureStroke(points, Colors.Black, 1, 4, SignatureInputDevice.Pen)], Canvas);
+        // On Windows, CsWinRT needs a collection expression for an interface type to name its concrete type (CsWinRT1032).
+        return new SignatureData((SignatureStroke[])[new SignatureStroke(points, Colors.Black, 1, 4, SignatureInputDevice.Pen)], Canvas);
     }
 
     /// <summary>A finger stroke that starts slow, speeds up in the middle and slows down again.</summary>
@@ -38,7 +39,7 @@ public static class Fixtures
             points.Add(new SignaturePoint(x, y, Math.Round(time, 2)));
         }
 
-        return new SignatureData([new SignatureStroke(points, Colors.Black, 1, 3.5f, SignatureInputDevice.Touch)], Canvas);
+        return new SignatureData((SignatureStroke[])[new SignatureStroke(points, Colors.Black, 1, 3.5f, SignatureInputDevice.Touch)], Canvas);
     }
 
     /// <summary>
@@ -68,7 +69,7 @@ public static class Fixtures
     public static SignatureData DotsAndLoops()
     {
         SignatureStroke Dot(float x, float y, double time) =>
-            new([new SignaturePoint(x, y, time)], Colors.Black, 1, 3.5f, SignatureInputDevice.Touch);
+            new((SignaturePoint[])[new SignaturePoint(x, y, time)], Colors.Black, 1, 3.5f, SignatureInputDevice.Touch);
 
         var loop = new List<SignaturePoint>();
         for (var i = 0; i <= 80; i++)
@@ -82,7 +83,7 @@ public static class Fixtures
             turn.Add(new SignaturePoint(230 + (i < 20 ? i * 3 : (40 - i) * 3), 40 + (i * 3), 800 + (i * 8)));
 
         return new SignatureData(
-            [
+            (SignatureStroke[])[
                 Dot(30, 40, 0),
                 Dot(45, 40, 100),
                 new SignatureStroke(loop, Color.FromArgb("#1E88E5"), 1, 3.5f, SignatureInputDevice.Touch),

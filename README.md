@@ -52,14 +52,14 @@ builder
     .UseSignaturePad();
 ```
 
-The package needs .NET 10 with .NET MAUI 10, and supports these platform versions:
+The package supports .NET 10 with .NET MAUI 10 and .NET 11 with .NET MAUI 11, on these platform versions:
 
-| Platform | Minimum version |
-| --- | --- |
-| Android | 5.0 (API 21) |
-| iOS | 15 |
-| Mac Catalyst | 15 |
-| Windows | 10 version 1809 (10.0.17763) |
+| Platform | .NET 10 | .NET 11 |
+| --- | --- | --- |
+| Android | 5.0 (API 21) | 7.0 (API 24) |
+| iOS | 15 | 15 |
+| Mac Catalyst | 15 | 17 |
+| Windows | 10 version 1809 (10.0.17763) | 10 version 1809 (10.0.17763) |
 
 ## Quick start
 
@@ -304,7 +304,7 @@ All data types are immutable and compare by value.
 | Form | A pad in a scrolling form with validation that turns read-only after submitting |
 
 ```bash
-dotnet build samples/Plugin.Maui.SignaturePad.Sample -t:Run -f net10.0-android
+dotnet build samples/Plugin.Maui.SignaturePad.Sample -t:Run -f net11.0-android
 ```
 
 ## DrawingView or this package?

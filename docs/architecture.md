@@ -25,7 +25,7 @@ Export
 
 The library depends only on `Microsoft.Maui.Controls`. The ink engine uses the geometry types of
 `Microsoft.Maui.Graphics` (`PointF`, `RectF`, `PathF`, `Color`), which are plain .NET, so all of it is unit tested on
-`net10.0` without a device.
+`net11.0` without a device.
 
 ## Code layout
 
@@ -43,7 +43,7 @@ The library's folders are features:
 | `PlatformViews` | The native views and their input. |
 
 Platform code is chosen by file suffix: `*.android.cs`, `*.macios.cs` (iOS and Mac Catalyst), `*.windows.cs`, and
-`*.net.cs` for the plain `net10.0` target. The project file removes each suffix from the other targets. Platform files
+`*.net.cs` for the plain `net10.0` and `net11.0` targets. The project file removes each suffix from the other targets. Platform files
 only translate native events and call shared code, so every decision can be unit tested.
 
 **Units.** Coordinates are in device-independent units (DIP) from the pad's top-left corner. Android pixels are divided
@@ -227,7 +227,7 @@ itself.
 | Android | `Bitmap` with a `Canvas` and the Maui.Graphics `PlatformCanvas` | `Bitmap.Compress` |
 | iOS, Mac Catalyst | `CGBitmapContext`, flipped to a top-left origin | `UIImage.AsPNG` or `AsJPEG` |
 | Windows | Win2D `CanvasRenderTarget` at 96 DPI | `CanvasRenderTarget.SaveAsync` |
-| `net10.0` | none | throws `PlatformNotSupportedException` |
+| `net10.0`, `net11.0` | none | throws `PlatformNotSupportedException` |
 
 **SVG.** `SvgExporter` writes one filled `<path>` per stroke, with an optional background `<rect>`. The output is
 deterministic.

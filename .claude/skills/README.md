@@ -21,6 +21,6 @@ To update a skill, replace its folder with the upstream version and update `SOUR
 
 Some upstream guidance is out of date for this repository:
 - `maui-devflow-*` install global .NET tools and change Debug builds of an app. Use them only with the sample app or the UI test host app, never with the library.
-- `nuget-trusted-publishing` shows a Linux runner and .NET 9. Publishing this package needs .NET 10 with the MAUI workload.
+- `nuget-trusted-publishing` shows a Linux runner and .NET 9. Publishing this package needs .NET 11 with the MAUI workload.
 
 Maintainers can keep more skills from their other projects in this folder. Those skills are listed in `.gitignore` and are not part of the repository.

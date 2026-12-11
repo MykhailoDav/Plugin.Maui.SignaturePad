@@ -69,7 +69,7 @@ cd tests/Plugin.Maui.SignaturePad.UITests
 Or by hand (also on Windows):
 
 ```bash
-dotnet build tests/Plugin.Maui.SignaturePad.UITests.HostApp -f net10.0-android
+dotnet build tests/Plugin.Maui.SignaturePad.UITests.HostApp -f net11.0-android
 UITEST_PLATFORM=android dotnet test --project tests/Plugin.Maui.SignaturePad.UITests
 ```
 
@@ -109,7 +109,7 @@ Rendering differs between devices and OS versions, so the baselines only match o
 
 | Platform | Device the baselines were recorded on |
 | --- | --- |
-| iOS | iPhone 17 simulator, iOS 26.5 (Xcode 26.6) |
+| iOS | iPhone 17 simulator, iOS 26.5 (Xcode 26.6); they match on iOS 27.2 (Xcode 27.2), which CI uses, too |
 | Android | Pixel 10 emulator (`Pixel_10` AVD), Android 17 (API 37, 16 KB pages) |
 | Mac Catalyst, Windows | No baselines yet: record them with `--update-baselines` on the machine that runs the tests |
 

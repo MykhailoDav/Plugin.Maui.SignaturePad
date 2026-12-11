@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <!-- xUnit v3 test projects are executables that run on Microsoft.Testing.Platform (see global.json). -->
     <OutputType>Exe</OutputType>
     <!-- Run on Microsoft.Testing.Platform even when the executable is started directly, so extensions such as coverlet load. -->

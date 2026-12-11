@@ -2,8 +2,8 @@ version: 2
 
 updates:
   # NuGet packages (Directory.Packages.props). Minor and patch versions come in one pull request a week.
-  # The library's own Microsoft.Maui.Controls stays at the lowest MAUI 10 version (VersionOverride in its project), so
-  # apps on an older MAUI 10 can use it; do not raise that one with the others.
+  # The library's own Microsoft.Maui.Controls stays at the lowest MAUI 10 and MAUI 11 versions (VersionOverride in its
+  # project), so apps on an older MAUI can use it; do not raise those with the others.
   - package-ecosystem: nuget
     directory: /
     schedule:
@@ -35,8 +35,9 @@ updates:
     commit-message:
       prefix: ci
 
-  # Appium and its drivers for the UI tests. A new major version gets a pull request of its own, because the drivers
-  # have to support the Appium they run on.
+  # Appium and its drivers for the UI tests, all in one pull request, major versions included. Each driver declares the
+  # major version of Appium it runs on as a peer dependency, so a new major version of Appium and the drivers for it
+  # only install together; apart, every pull request fails in npm ci (ERESOLVE).
   - package-ecosystem: npm
     directory: /tests/Plugin.Maui.SignaturePad.UITests
     schedule:
@@ -48,8 +49,5 @@ updates:
       appium:
         patterns:
           - "appium*"
-        update-types:
-          - minor
-          - patch
     commit-message:
       prefix: test

@@ -4,6 +4,14 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-11
+
+### Added
+
+- .NET 11 and .NET MAUI 11. The package targets both .NET 10 (MAUI 10.0.0 or later) and .NET 11 (MAUI 11.0.0 or
+  later), on Android, iOS, Mac Catalyst and Windows. On .NET 11 the minimum versions are the ones .NET 11 itself
+  requires: Android 7.0 (API 24) and Mac Catalyst 17.
+
 ## [0.2.0] - 2026-10-29
 
 ### Changed
@@ -34,5 +42,6 @@ The first release. Until 1.0 the API can still change between minor versions.
 - Drawing inside a `ScrollView` does not scroll it, the ink survives Shell tabs and navigation, and `IsEnabled` turns
   input off.
 
+[0.3.0]: https://github.com/MykhailoDav/Plugin.Maui.SignaturePad/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/MykhailoDav/Plugin.Maui.SignaturePad/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/MykhailoDav/Plugin.Maui.SignaturePad/releases/tag/v0.1.0

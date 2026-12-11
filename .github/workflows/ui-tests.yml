@@ -19,20 +19,21 @@ permissions:
 
 # The workload set for the SDK in global.json, and the Xcode its iOS workload needs. Update them together.
 env:
-  DOTNET_WORKLOAD_VERSION: 10.0.400.1
-  XCODE_VERSION: '26.6'
+  DOTNET_WORKLOAD_VERSION: 11.0.101.1
+  XCODE_VERSION: '27.2'
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
 jobs:
   ios:
     name: iOS
-    runs-on: macos-26
+    # The image with the Xcode that the .NET 11 iOS workload needs.
+    runs-on: xcode-27
     timeout-minutes: 60
     env:
       UITEST_PLATFORM: ios
       UITEST_DEVICE: iPhone 17
-      UITEST_PLATFORM_VERSION: '26.5'
+      UITEST_PLATFORM_VERSION: '27.2'
       # The simulator the iOS baselines were recorded on, so the screenshots are compared too.
       UITEST_SCREENSHOTS: 'on'
     steps:
@@ -72,7 +73,7 @@ jobs:
         APPIUM_HOME: ${{ github.workspace }}/tests/Plugin.Maui.SignaturePad.UITests
       run: npx appium driver run xcuitest build-wda --name "$UITEST_DEVICE" --sdk "$UITEST_PLATFORM_VERSION"
     - name: Build the host app
-      run: dotnet build tests/Plugin.Maui.SignaturePad.UITests.HostApp -f net10.0-ios
+      run: dotnet build tests/Plugin.Maui.SignaturePad.UITests.HostApp -f net11.0-ios
     - name: Wait for the simulator
       run: xcrun simctl bootstatus "$SIMULATOR_UDID"
     - name: Run the UI tests
@@ -118,7 +119,7 @@ jobs:
       working-directory: tests/Plugin.Maui.SignaturePad.UITests
       run: npm ci
     - name: Build the host app
-      run: dotnet build tests/Plugin.Maui.SignaturePad.UITests.HostApp -f net10.0-android
+      run: dotnet build tests/Plugin.Maui.SignaturePad.UITests.HostApp -f net11.0-android
     - name: Start an emulator
       # Android 16. On the runner's software GPU, Android 17's SurfaceFlinger aborts in its region sampling thread
       # (hasReadColorBufferDma) and restarts the system server again and again, with either SwiftShader mode; Android 17

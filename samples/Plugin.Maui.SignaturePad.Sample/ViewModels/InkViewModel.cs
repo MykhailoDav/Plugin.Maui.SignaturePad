@@ -20,8 +20,9 @@ public partial class InkViewModel : ObservableObject
         SelectedColor = InkColors[0];
     }
 
+    // On Windows, CsWinRT needs a collection expression for an interface type to name its concrete type (CsWinRT1032).
     public IReadOnlyList<InkColor> InkColors { get; } =
-    [
+    (InkColor[])[
         new("Black", Color.FromArgb("#111111")),
         new("Emerald", Color.FromArgb("#059669")),
         new("Blue", Color.FromArgb("#2563EB")),

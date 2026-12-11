@@ -20,8 +20,8 @@ permissions:
 
 # The workload set for the SDK in global.json, and the Xcode its iOS workload needs. Update them together.
 env:
-  DOTNET_WORKLOAD_VERSION: 10.0.400.1
-  XCODE_VERSION: '26.6'
+  DOTNET_WORKLOAD_VERSION: 11.0.101.1
+  XCODE_VERSION: '27.2'
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
@@ -41,7 +41,7 @@ jobs:
       run: dotnet workload install maui --version $env:DOTNET_WORKLOAD_VERSION
 
     - name: Build the library
-      # Only Windows builds all five targets, so the package is made here.
+      # Only Windows builds all ten targets, so the package is made here.
       run: dotnet build src/Plugin.Maui.SignaturePad -c Release
     - name: Run the unit tests
       # Fails when the line or branch coverage of the library drops below 100%. In Debug, because a Release build
@@ -66,13 +66,13 @@ jobs:
 
     - name: Build the UI test host app
       run: |
-        dotnet build tests/Plugin.Maui.SignaturePad.UITests.HostApp -f net10.0-android
-        dotnet build tests/Plugin.Maui.SignaturePad.UITests.HostApp -f net10.0-windows10.0.19041.0
+        dotnet build tests/Plugin.Maui.SignaturePad.UITests.HostApp -f net11.0-android
+        dotnet build tests/Plugin.Maui.SignaturePad.UITests.HostApp -f net11.0-windows10.0.19041.0
     - name: Build the sample app
       # In Release, as an app that uses the package is built: this trims the library and runs the trim analysis on it.
       run: |
-        dotnet build samples/Plugin.Maui.SignaturePad.Sample -c Release -f net10.0-android
-        dotnet build samples/Plugin.Maui.SignaturePad.Sample -c Release -f net10.0-windows10.0.19041.0
+        dotnet build samples/Plugin.Maui.SignaturePad.Sample -c Release -f net11.0-android
+        dotnet build samples/Plugin.Maui.SignaturePad.Sample -c Release -f net11.0-windows10.0.19041.0
 
     - name: Pack
       # Also validates the package: the public API must match between its targets (see CompatibilitySuppressions.xml).
@@ -91,7 +91,8 @@ jobs:
 
   macos:
     name: iOS and Mac Catalyst
-    runs-on: macos-26
+    # The image with the Xcode that the .NET 11 iOS workload needs.
+    runs-on: xcode-27
     timeout-minutes: 60
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -111,6 +112,6 @@ jobs:
       # In Debug: a Release build of an iOS app is for devices and needs signing.
       run: |
         for project in tests/Plugin.Maui.SignaturePad.UITests.HostApp samples/Plugin.Maui.SignaturePad.Sample; do
-          dotnet build "$project" -f net10.0-ios
-          dotnet build "$project" -f net10.0-maccatalyst
+          dotnet build "$project" -f net11.0-ios
+          dotnet build "$project" -f net11.0-maccatalyst
         done
