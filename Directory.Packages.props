@@ -14,8 +14,8 @@
   </ItemGroup>
 
   <ItemGroup Label="Unit tests">
-    <PackageVersion Include="xunit.v3" Version="4.0.2" />
-    <PackageVersion Include="coverlet.MTP" Version="10.1.0" />
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="coverlet.MTP" Version="10.1.1" />
   </ItemGroup>
 
   <ItemGroup Label="UI tests">
